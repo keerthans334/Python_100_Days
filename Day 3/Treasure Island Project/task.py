@@ -22,3 +22,20 @@ ____/______/______/______/______/_____"=.o|o_.--""___/______/______/______/____
 ''')
 print("Welcome to Treasure Island.")
 print("Your mission is to find the treasure.")
+choice=input("where do you wanna go left or right? L or R")
+if choice=="L":
+    choice=input("do you want to swim or wait? S or W")
+    if choice=="W":
+        choice=input("which door you wanna go red , blue,yellow ? R, B, Y")
+        if choice=="Y":
+            print("Congratulations! you won the treassure")
+        elif choice=="R":
+            print("burned by the fire game over")
+        elif choice=='B':
+            print("Eaten by beats game over")
+        else:
+            print("Game Over")
+    else:
+        print("Attacked by trout game over")
+else:
+    print("FAll into hole game over")
