@@ -1,3 +1,4 @@
+import random
 rock = '''
     _______
 ---'   ____)
@@ -24,3 +25,18 @@ scissors = '''
       (____)
 ---.__(___)
 '''
+n=int(input('enter your choice: 1.rock , 2.papper or 3.scissors\n'))
+if n==1:
+    print(rock)
+elif n==2:
+    print(paper)
+elif n==3:
+    print(scissors)
+rand=random.randint(1,3)
+print('computer choice is:\n')
+if rand==1:
+    print(rock)
+if rand==2:
+    print(paper)
+if rand==3:
+    print(scissors)
