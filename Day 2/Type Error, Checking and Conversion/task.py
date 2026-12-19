@@ -1,0 +1,1 @@
+print(type(str(len("12345"))))
