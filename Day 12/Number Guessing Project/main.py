@@ -28,7 +28,7 @@ def play_game():
         chances=10
     else:
         chances=5
-    for i in range(chances):
+    while chances!=0:
         print(f"you have {chances} attempts remaining to guess the answer")
         numb=int(input("make a guess: "))
         if check_range(numb):
@@ -37,6 +37,9 @@ def play_game():
         else:
             print("guess Again.")
             chances-=1
+        if chances==0:
+            print("you ran out of attempts you lose.")
+            break
 
 while input("Do you want to Play  Guess The Number Game 'y' or 'n': ")=='y':
     play_game()
