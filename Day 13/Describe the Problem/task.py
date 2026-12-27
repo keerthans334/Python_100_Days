@@ -11,3 +11,5 @@ my_function()
 # 2. When is the function meant to print "You got it"?
 # 3. What are your assumptions about the value of i?
 # thi is commit six
+# this is commit seven
+#this is commit eight
