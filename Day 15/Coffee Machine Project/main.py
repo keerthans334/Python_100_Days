@@ -98,3 +98,4 @@ while choice!='off':
 
 #morning i need to update resource scarcity logic
 # i need to do some minor chnages in how i code cause once i develop a module or define a block of code i need to create an unit test case file to test its fucntionility before moving into another block of code simply
+# enough of bullshit im going to sleep
