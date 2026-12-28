@@ -96,3 +96,4 @@ while choice!='off':
     choice=input("What would you like? (espresso/latte/cappuccino):").lower()
     coffee_machine(choice)
 
+#morning
