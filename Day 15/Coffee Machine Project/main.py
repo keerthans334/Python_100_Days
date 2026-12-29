@@ -43,6 +43,24 @@ def calculate_profit(choice):
         profit+=MENU["cappuccino"]['cost']
     else:
         print("wrong input")
+def check_scarcity(choice):
+    if choice!="espresso":
+        milk=MENU[choice]['ingredients']['milk']
+    water=MENU[choice]['ingredients']['water']
+    coffee=MENU[choice]['ingredients']['coffee']
+    if resources["water"]<water:
+        print("Sorry there is not enough water.")
+        return True
+    elif resources["coffee"]<coffee:
+        print("sorry there is no enough coffee")
+        return True
+    elif choice!='espresso'  and resources["milk"]<milk :
+        print("there is no eough milk")
+        return True
+    else:
+        return False
+
+
 
 def resources1(choice1):
     if choice1=="latte":
@@ -80,22 +98,20 @@ def coffee_machine(choice):
     elif choice=='off':
         return
     else:
-        quarters=int(input("how many quarters?:"))
-        dimes=int(input("how many dimes?:"))
-        nickles=int(input("how many nickles?:"))
-        pennies=int(input("how many pennies?:"))
-        refund=calaculate_fare(quarters,dimes,nickles,pennies,choice)
-        if refund>=0:
-            if refund>0:
-                print(f"Here is ${round(refund,2)} dollars in change.")
-            print(f"Here is your {choice}. Enjoy!")
-            resources1(choice)
-            calculate_profit(choice)
+        if not check_scarcity(choice):
+            quarters=int(input("how many quarters?:"))
+            dimes=int(input("how many dimes?:"))
+            nickles=int(input("how many nickles?:"))
+            pennies=int(input("how many pennies?:"))
+            refund=calaculate_fare(quarters,dimes,nickles,pennies,choice)
+            if refund>=0:
+                if refund>0:
+                    print(f"Here is ${round(refund,2)} dollars in change.")
+                print(f"Here is your {choice}. Enjoy!")
+                resources1(choice)
+                calculate_profit(choice)
 
 while choice!='off':
     choice=input("What would you like? (espresso/latte/cappuccino):").lower()
     coffee_machine(choice)
 
-#morning i need to update resource scarcity logic
-# i need to do some minor chnages in how i code cause once i develop a module or define a block of code i need to create an unit test case file to test its fucntionility before moving into another block of code simply
-# enough of bullshit im going to sleep
